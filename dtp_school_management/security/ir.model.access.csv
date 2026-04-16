@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_school_subject_user,access.school.subject.user,model_school_subject,base.group_user,1,1,1,1
+access_school_subject_supply_user,access.school.subject.supply.user,model_school_subject_supply,base.group_user,1,1,1,1

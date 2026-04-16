@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dtp_delivery_order_list" model="ir.ui.view">
+        <field name="name">dtp.delivery.order.list</field>
+        <field name="model">dtp.delivery.order</field>
+        <field name="arch" type="xml">
+            <list string="Delivery Orders" decoration-info="state == 'confirmed'" decoration-success="state == 'delivered'" decoration-danger="state == 'cancelled'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="phone"/>
+                <field name="delivery_address"/>
+                <field name="scheduled_date"/>
+                <field name="carrier_name"/>
+                <field name="amount_total"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dtp_delivery_order_form" model="ir.ui.view">
+        <field name="name">dtp.delivery.order.form</field>
+        <field name="model">dtp.delivery.order</field>
+        <field name="arch" type="xml">
+            <form string="Delivery Order">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_in_transit" type="object" string="In Transit" invisible="state != 'confirmed'"/>
+                    <button name="action_delivered" type="object" string="Delivered" invisible="state not in ('confirmed', 'in_transit')" class="btn-primary"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,in_transit,delivered,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="phone"/>
+                            <field name="delivery_address"/>
+                        </group>
+                        <group>
+                            <field name="scheduled_date"/>
+                            <field name="carrier_name"/>
+                            <field name="delivery_person"/>
+                            <field name="fee"/>
+                            <field name="amount_total" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Products">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="unit_price"/>
+                                    <field name="subtotal" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="note" placeholder="Delivery notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dtp_delivery_order" model="ir.actions.act_window">
+        <field name="name">Giao hàng</field>
+        <field name="res_model">dtp.delivery.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_dtp_delivery_root" name="Giao hàng" sequence="20"/>
+    <menuitem id="menu_dtp_delivery_orders" name="Đơn giao hàng" parent="menu_dtp_delivery_root" action="action_dtp_delivery_order" sequence="1"/>
+</odoo>

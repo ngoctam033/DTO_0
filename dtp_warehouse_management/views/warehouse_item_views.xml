@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dtp_warehouse_item_list" model="ir.ui.view">
+        <field name="name">dtp.warehouse.item.list</field>
+        <field name="model">dtp.warehouse.item</field>
+        <field name="arch" type="xml">
+            <list string="Warehouse Items" decoration-warning="stock_status == 'low'" decoration-danger="stock_status == 'out'">
+                <field name="name"/>
+                <field name="product_code"/>
+                <field name="product_id"/>
+                <field name="category"/>
+                <field name="warehouse_location"/>
+                <field name="available_qty"/>
+                <field name="minimum_qty"/>
+                <field name="stock_status" widget="badge"/>
+                <field name="manager_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dtp_warehouse_item_form" model="ir.ui.view">
+        <field name="name">dtp.warehouse.item.form</field>
+        <field name="model">dtp.warehouse.item</field>
+        <field name="arch" type="xml">
+            <form string="Warehouse Item">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="product_code"/>
+                            <field name="product_id"/>
+                            <field name="category"/>
+                        </group>
+                        <group>
+                            <field name="warehouse_location"/>
+                            <field name="manager_id"/>
+                            <field name="available_qty"/>
+                            <field name="minimum_qty"/>
+                            <field name="stock_status" readonly="1" widget="badge"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="note" placeholder="Warehouse notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dtp_warehouse_item" model="ir.actions.act_window">
+        <field name="name">Kho hàng</field>
+        <field name="res_model">dtp.warehouse.item</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_dtp_warehouse_root" name="Kho hàng" sequence="10"/>
+    <menuitem id="menu_dtp_warehouse_items" name="Quản lý kho" parent="menu_dtp_warehouse_root" action="action_dtp_warehouse_item" sequence="1"/>
+</odoo>
